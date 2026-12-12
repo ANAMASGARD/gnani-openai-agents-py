@@ -4,7 +4,7 @@ An independently maintained Python integration for using Gnani AI models with th
 [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/).
 This project has no affiliation with or endorsement from OpenAI or Gnani.
 
-**Phase 3 · 0.1.0 (unreleased)** — Evon and Prisma are available from source. After local setup,
+**Phase 4 · 0.1.0 (unreleased)** — Evon, Prisma and Timbre are available from source. After local setup,
 set `GNANI_API_KEY` and run `uv run examples/evon.py` for an agent and a direct chat request.
 The example makes two billable requests. There is no PyPI release yet.
 
@@ -47,3 +47,10 @@ to a supported code such as `hi-IN`. Prisma v3.0 also accepts `languages` and
 `source_sample_rate` on the model to match the capture device (default 24000 Hz).
 Send mono int16 or normalized float32 and finish with `await source.add_audio(None)`.
 Consume all turns or close the session explicitly. See [examples](examples/README.md).
+
+## Speech synthesis
+
+`GnaniTTSModel()` uses Timbre v3.0 with Arko. Select `"timbre-v2.5"` for
+Kaveri by default. Set `voice`, `language` and `transport` on the model.
+`run()` streams headerless mono PCM16 at 24 kHz. Use `contextlib.aclosing`
+when stopping playback early. The default SSE transport reads on demand.

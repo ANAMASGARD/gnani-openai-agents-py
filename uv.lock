@@ -545,6 +545,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "gnani-vachana", extra = ["llm"] },
+    { name = "httpx2" },
     { name = "numpy" },
     { name = "openai" },
     { name = "openai-agents", extra = ["voice"] },
@@ -566,6 +567,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "gnani-vachana", extras = ["llm"], specifier = ">=0.12.0" },
+    { name = "httpx2", specifier = ">=2.18.1" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "openai", specifier = ">=3.68.0" },
     { name = "openai-agents", extras = ["voice"], specifier = ">=0.27.0" },

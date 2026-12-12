@@ -5,6 +5,7 @@ import asyncio
 from agents.voice import AudioInput, StreamedAudioInput, STTModel, STTModelSettings
 from gnani.stt import GnaniSTTClient, GnaniSTTStreamClient
 
+from ._workers import run_rest
 from .audio import wav_bytes
 from .config import check_timeout, resolve_key
 from .exceptions import GnaniSpeechError, speech_error
@@ -62,7 +63,7 @@ class GnaniSTTModel(STTModel):
         client = GnaniSTTClient(api_key=self._key, timeout=self.timeout)
         try:
             async with asyncio.timeout(self.timeout):
-                response = await asyncio.to_thread(
+                response = await run_rest(
                     client.transcribe_bytes,
                     audio,
                     language_code=language,
