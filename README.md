@@ -1,3 +1,5 @@
+![Gnani × OpenAI Agent SDK](https://raw.githubusercontent.com/ANAMASGARD/gnani-openai-agents-py/main/docs/assets/gnani-agents-banner.png)
+
 # Gnani Agents for Python
 
 Use Evon for text, Prisma for speech recognition and Timbre for synthesis
@@ -18,8 +20,8 @@ python -m pip install gnani-agents
 Use `from gnani_agents import GnaniEvonModel` for new projects.
 Existing projects can keep installing `gnani-openai-agents` and importing
 `gnani_openai_agents`. Both names use this repository and the same Gnani APIs.
-Choose one name in your application. Future releases of the longer name will
-install and re-export the matching `gnani-agents` version.
+Starting with 0.1.1, the longer name installs and re-exports the matching
+`gnani-agents` version.
 
 ## Install from GitHub
 

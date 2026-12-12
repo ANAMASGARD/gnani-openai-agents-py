@@ -32,12 +32,7 @@ build-backend = "uv_build"
 """
     )
     (directory / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
-    (directory / "README.md").write_text(
-        "# Gnani Agents for Python\n\n"
-        "Existing applications can keep importing `gnani_openai_agents`. This package "
-        "installs the matching version of [gnani-agents](https://pypi.org/project/gnani-agents/). "
-        "Use `pip install gnani-agents` and `import gnani_agents` for new projects.\n"
-    )
+    (directory / "README.md").write_bytes((ROOT / "README.md").read_bytes())
     package = directory / "src/gnani_openai_agents"
     package.mkdir(parents=True)
     (package / "py.typed").touch()
