@@ -1,4 +1,5 @@
 # Examples
 
-Runnable examples will follow the adapters. For now, use the
-[offline smoke tests](../tests/unit/test_imports.py) to check the SDK imports.
+Set `GNANI_API_KEY` and run `uv run examples/evon.py` for two billable requests through
+the Agents runner and the OpenAI-compatible chat client. Use an async context manager
+to close the model. If you supply a client, close it yourself.

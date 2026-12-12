@@ -4,12 +4,13 @@ An independently maintained Python integration for using Gnani AI models with th
 [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/).
 This project has no affiliation with or endorsement from OpenAI or Gnani.
 
-**Phase 1 · 0.1.0 (unreleased)** — The package builds and its offline tests check SDK imports.
-Model adapters are still in development. There is no PyPI release yet.
+**Phase 2 · 0.1.0 (unreleased)** — Evon is available from source. After local setup,
+set `GNANI_API_KEY` and run `uv run examples/evon.py` for an agent and a direct chat request.
+The example makes two billable requests. There is no PyPI release yet.
 
-## Planned model support
+## Model support
 
-| Model | Purpose | Planned interface |
+| Model | Purpose | Interface |
 | --- | --- | --- |
 | Evon v3.5 | Agent responses | Chat Completions and streaming |
 | Prisma v2.5 and v3.0 | Speech recognition | REST and realtime WebSocket |
@@ -32,7 +33,7 @@ uv run --locked python -c "import gnani_openai_agents"
 uv run --locked pytest tests/unit -v
 ```
 
-The tests need no API keys or audio devices. They check imports without sending
+The tests need no API keys or audio devices. They exercise the SDK with mock responses without sending
 audio or prompts to a model. See [Contributing](CONTRIBUTING.md) for build checks.
 
 Licensed under the [MIT License](LICENSE).

@@ -23,3 +23,7 @@ Never commit keys, private recordings, or transcripts.
 
 Keep pull requests focused. Describe the behavior, include relevant tests, and
 sign off commits with `git commit -s`.
+
+Run authenticated tests with `uv run pytest --run-live -m integration tests/integration`.
+These use the environment's `GNANI_API_KEY` and incur usage. Run them serially.
+The default test configuration blocks network sockets and skips live tests.
