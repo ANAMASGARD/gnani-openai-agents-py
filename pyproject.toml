@@ -17,12 +17,19 @@ keywords = [
     "llm"
 ]
 requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
 dependencies = [
-    "gnani-vachana[llm]>=0.12.0",
+    "gnani-vachana[llm]>=0.12.0,<0.13",
     "httpx2>=2.18.1",
     "numpy>=2.5.5",
     "openai>=3.68.0",
-    "openai-agents[voice]>=0.27.0",
+    "openai-agents[voice]>=0.27.0,<0.28",
     "soxr>=1.2.0",
 ]
 

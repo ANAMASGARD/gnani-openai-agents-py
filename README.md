@@ -7,6 +7,12 @@ Each adapter works independently. A voice conversation can use a single
 
 This independent MIT-licensed package is unaffiliated with OpenAI and Gnani.
 
+## Installation
+
+The PyPI installation command for the 0.1.0 release is
+`python -m pip install gnani-openai-agents==0.1.0`. If the release is pending,
+install from GitHub below.
+
 ## Install from GitHub
 
 Use Python 3.12 or newer. Install Git and run the following in a virtual environment.

@@ -48,3 +48,21 @@ realtime sessions and cancellation during an Agents call.
 | Evon | 148ef47 | [CI](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48958845081) |
 | Prisma | 6a45849 | [CI](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48959138087) |
 | Timbre | f86efa7 | [CI](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48959413678) |
+| Voice pipeline | e625d52 | [CI](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48959747033) |
+
+## Compatibility and release evidence
+
+At e625d52, all 52 offline tests passed from clean wheel installations on Linux
+with CPython 3.12, 3.13, 3.14 and 3.15. The locked Python 3.12 run reported
+95% statement coverage. The default suite skipped all 16 billable tests.
+
+The tested versions are gnani-vachana 0.12.0, openai-agents 0.27.0,
+openai 3.68.0, httpx2 2.18.1, NumPy 2.5.5 and soxr 1.2.0. These direct
+minimums were also the latest compatible versions during development.
+The two pre-1.0 SDKs stay on their tested minor lines because the integration
+depends on their specific client copying, streaming and voice contracts.
+CI checks both the declared floors and fresh resolution without the development lock.
+
+Live calls run locally with explicit opt-in. The [release procedure](release.md)
+binds the final commit and both file hashes to the workflow run. Check the run
+and release record for those values. No pending release is evidence of publication.

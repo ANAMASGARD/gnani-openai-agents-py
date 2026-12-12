@@ -566,11 +566,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gnani-vachana", extras = ["llm"], specifier = ">=0.12.0" },
+    { name = "gnani-vachana", extras = ["llm"], specifier = ">=0.12.0,<0.13" },
     { name = "httpx2", specifier = ">=2.18.1" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "openai", specifier = ">=3.68.0" },
-    { name = "openai-agents", extras = ["voice"], specifier = ">=0.27.0" },
+    { name = "openai-agents", extras = ["voice"], specifier = ">=0.27.0,<0.28" },
     { name = "soxr", specifier = ">=1.2.0" },
 ]
 

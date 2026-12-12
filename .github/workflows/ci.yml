@@ -47,3 +47,56 @@ jobs:
 
       - name: Validate package
         run: uv run --locked twine check --strict dist/*
+
+      - name: Retain validated distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-${{ github.sha }}
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  consumers:
+    needs: checks
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14", "3.15"]
+        resolution: [latest]
+        include:
+          - python: "3.12"
+            resolution: minimum
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist-${{ github.sha }}
+          path: dist
+      - name: Test installed wheel outside the checkout
+        run: |
+          uv venv --python ${{ matrix.python }} "$RUNNER_TEMP/consumer"
+          source "$RUNNER_TEMP/consumer/bin/activate"
+          cd "$RUNNER_TEMP"
+          if [[ "${{ matrix.resolution }}" == minimum ]]; then
+            python "$GITHUB_WORKSPACE/scripts/minimum.py" > minimum.txt
+            export UV_CONSTRAINT="$RUNNER_TEMP/minimum.txt"
+          fi
+          uv pip install "$GITHUB_WORKSPACE"/dist/*.whl pytest pytest-asyncio pytest-socket pytest-timeout
+          uv pip check
+          python -I -m pytest -q "$GITHUB_WORKSPACE/tests/unit"
+      - name: Check independent source install
+        if: matrix.resolution == 'minimum'
+        run: |
+          cd "$RUNNER_TEMP"
+          uv venv --python 3.12 sdist
+          uv pip install --python sdist/bin/python "$GITHUB_WORKSPACE"/dist/*.tar.gz
+          uv pip check --python sdist/bin/python
+          sdist/bin/python -I -c "import gnani_openai_agents"
