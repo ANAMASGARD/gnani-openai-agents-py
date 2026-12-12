@@ -1,5 +1,7 @@
 """Gnani AI integration for the OpenAI Agents SDK."""
 
+from .exceptions import GnaniSpeechError
 from .llm import GnaniEvonModel
+from .stt import GnaniSTTModel
 
-__all__ = ["GnaniEvonModel"]
+__all__ = ["GnaniEvonModel", "GnaniSTTModel", "GnaniSpeechError"]

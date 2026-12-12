@@ -22,6 +22,7 @@ dependencies = [
     "numpy>=2.5.5",
     "openai>=3.68.0",
     "openai-agents[voice]>=0.27.0",
+    "soxr>=1.2.0",
 ]
 
 [build-system]
