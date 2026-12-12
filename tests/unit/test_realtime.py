@@ -93,3 +93,20 @@ async def test_cancel_connection(monkeypatch):
     with pytest.raises(asyncio.CancelledError):
         await task
     assert closed.is_set()
+
+
+async def test_isolated_streams():
+    async def converse(i):
+        socket = Socket()
+        source = StreamedAudioInput()
+        session = PrismaSession(socket, source, 24000, 3)
+        await source.add_audio(np.full(8192, i * 1000, dtype=np.int16))
+        while not socket.sent:
+            await asyncio.sleep(0.005)
+        await socket.queue.put(StreamTranscriptEvent(str(i), 1, "same-id", "1", 1, "", {}))
+        assert await anext(session.transcribe_turns()) == str(i)
+        assert abs(np.frombuffer(socket.sent[0][1], dtype="<i2").mean() - i * 1000) < 10
+        await session.close()
+        assert socket.closed == 1
+
+    await asyncio.gather(converse(1), converse(2))

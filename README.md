@@ -1,56 +1,120 @@
-# Gnani OpenAI Agents Py
+# Gnani OpenAI Agents for Python
 
-An independently maintained Python integration for using Gnani AI models with the
-[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/).
-This project has no affiliation with or endorsement from OpenAI or Gnani.
+Use Evon for text, Prisma for speech recognition and Timbre for synthesis
+with the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/).
+Each adapter works independently. A voice conversation can use a single
+`GNANI_API_KEY` without an OpenAI account.
 
-**Phase 4 · 0.1.0 (unreleased)** — Evon, Prisma and Timbre are available from source. After local setup,
-set `GNANI_API_KEY` and run `uv run examples/evon.py` for an agent and a direct chat request.
-The example makes two billable requests. There is no PyPI release yet.
+This independent MIT-licensed package is unaffiliated with OpenAI and Gnani.
 
-## Model support
+## Install from GitHub
 
-| Model | Purpose | Interface |
+Use Python 3.12 or newer. Install Git and run the following in a virtual environment.
+
+```sh
+python -m pip install "gnani-openai-agents @ git+https://github.com/ANAMASGARD/gnani-openai-agents-py.git"
+```
+
+Set `GNANI_API_KEY` in your environment using a key with access to the
+[Gnani APIs](https://app.gnani.ai/voice). The examples make billable requests.
+Disable tracing in your application if you do not want to send traces to OpenAI.
+
+## Run an agent
+
+```python
+import asyncio
+
+from agents import Agent, RunConfig, Runner
+
+from gnani_openai_agents import GnaniEvonModel
+
+
+async def main():
+    async with GnaniEvonModel() as model:
+        agent = Agent(name="Guide", model=model)
+        result = await Runner.run(
+            agent, "Say hello in Kannada.", run_config=RunConfig(tracing_disabled=True)
+        )
+        print(result.final_output)
+
+
+asyncio.run(main())
+```
+
+Evon uses Chat Completions. For direct OpenAI-style calls, use
+`model.client.chat.completions.create(...)` as shown in [evon.py](examples/evon.py).
+Supply an `AsyncGnaniLLMClient` via `client=` to manage its lifetime yourself.
+Use [tools.py](examples/tools.py) for streamed text and local function calls.
+When using sessions or handoffs, explicitly select a model for every agent.
+
+## Build a voice pipeline
+
+```python
+from agents import Agent, ModelSettings, set_tracing_disabled
+from agents.voice import SingleAgentVoiceWorkflow, VoicePipeline, VoicePipelineConfig
+
+from gnani_openai_agents import GnaniEvonModel, GnaniVoiceModelProvider
+
+
+async def answer(audio_input):
+    set_tracing_disabled(True)
+    async with GnaniEvonModel() as model:
+        agent = Agent(
+            name="Guide",
+            model=model,
+            instructions="Answer briefly in the speaker's language.",
+            model_settings=ModelSettings(extra_args={"reasoning_effort": "none"}),
+        )
+        pipeline = VoicePipeline(
+            workflow=SingleAgentVoiceWorkflow(agent),
+            config=VoicePipelineConfig(
+                model_provider=GnaniVoiceModelProvider(),
+                tracing_disabled=True,
+                trace_include_sensitive_data=False,
+                trace_include_sensitive_audio_data=False,
+            ),
+        )
+        result = await pipeline.run(audio_input)
+        async for event in result.stream():
+            if event.type == "voice_stream_event_audio":
+                yield event.data
+```
+
+Create a workflow per conversation. To use a different speech provider, pass
+its model directly as `stt_model` or `tts_model` to `VoicePipeline`. To change the
+LLM, pass the desired model to `Agent`. See [voice.py](examples/voice.py) for file I/O.
+
+| Adapter | Models | Transport and defaults |
 | --- | --- | --- |
-| Evon v3.5 | Agent responses | Chat Completions and streaming |
-| Prisma v2.5 and v3.0 | Speech recognition | REST and realtime WebSocket |
-| Timbre v2.5 and v3.0 | Speech synthesis | REST, SSE and realtime WebSocket |
+| `GnaniEvonModel` | `evon-v3.5` | Chat Completions and streaming with usage |
+| `GnaniSTTModel` | `prisma-v3.0`, `prisma-v2.5` | REST or WebSocket, v3.0 automatic detection by default |
+| `GnaniTTSModel` | `timbre-v3.0`, `timbre-v2.5` | `sse` by default, also `rest` or `websocket` |
 
-The adapters will reuse the [Gnani Python SDK](https://docs.gnani.ai/python-sdk/introduction)
-and plug into the Agents SDK voice pipeline. See the [architecture](docs/architecture.md)
-for client boundaries and the [roadmap](docs/roadmap.md) for implementation order.
+- **Recognition** accepts mono int16 or normalized float32 samples. Buffered
+  `AudioInput` uses its declared rate and accepts up to 30 seconds. Set
+  `source_sample_rate` on the provider or model for `StreamedAudioInput`
+  (default 24000 Hz). Finish with `await source.add_audio(None)` and drain results.
+  V2.5 defaults to en-IN. Set `STTModelSettings(language="hi-IN")` to choose Hindi.
+  V3.0 also accepts `languages` and `keywords`.
+- **Synthesis** yields raw mono PCM16 at 24 kHz. Set `voice` and `language`
+  on the provider or model. V3.0 defaults to Arko, v2.5 to Kaveri.
+  Set `TTSModelSettings(speed=1.0)` for normal speed. Use
+  `contextlib.aclosing` if you stop consuming the generator early.
+- **Troubleshooting** Check key scopes on HTTP 401 or 403 and pace calls on
+  [rate limits](https://docs.gnani.ai/api/LLM/limits.md). The adapters never
+  switch providers after an error. Evon exposes OpenAI client exceptions.
+  Speech failures raise `GnaniSpeechError`, SDK connection errors or timeouts.
+  Inspect exceptions locally and avoid logging request bodies.
 
 ## Check the project locally
-
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run the following.
 
 ```sh
 git clone https://github.com/ANAMASGARD/gnani-openai-agents-py.git
 cd gnani-openai-agents-py
-uv python install 3.12
 uv sync --locked --dev
-uv run --locked python -c "import gnani_openai_agents"
-uv run --locked pytest tests/unit -v
+uv run --locked pytest
 ```
 
-The tests need no API keys or audio devices. They exercise the SDK with mock responses without sending
-audio or prompts to a model. See [Contributing](CONTRIBUTING.md) for build checks.
-
-Licensed under the [MIT License](LICENSE).
-
-## Speech recognition
-
-Use `GnaniSTTModel()` for Prisma v3.0 automatic detection or
-`GnaniSTTModel("prisma-v2.5")` for English by default. Set `STTModelSettings.language`
-to a supported code such as `hi-IN`. Prisma v3.0 also accepts `languages` and
-`keywords`. Buffered audio uses its declared rate. For `StreamedAudioInput`, set
-`source_sample_rate` on the model to match the capture device (default 24000 Hz).
-Send mono int16 or normalized float32 and finish with `await source.add_audio(None)`.
-Consume all turns or close the session explicitly. See [examples](examples/README.md).
-
-## Speech synthesis
-
-`GnaniTTSModel()` uses Timbre v3.0 with Arko. Select `"timbre-v2.5"` for
-Kaveri by default. Set `voice`, `language` and `transport` on the model.
-`run()` streams headerless mono PCM16 at 24 kHz. Use `contextlib.aclosing`
-when stopping playback early. The default SSE transport reads on demand.
+Tests are offline by default. See [Contributing](CONTRIBUTING.md),
+[examples](examples/README.md), [architecture](docs/architecture.md),
+[validation](docs/validation.md) and the [roadmap](docs/roadmap.md).

@@ -28,3 +28,23 @@ returned successfully on a mock response ending after a nonfinal chunk.
 The adapter uses a pull-based async reader for the [SSE endpoint](https://docs.gnani.ai/api/TTS/tts-sse.md)
 so that it can check the terminal marker and close the response on cancellation.
 REST and WebSocket synthesis use the SDK.
+
+## Voice pipeline
+
+A live buffered pipeline answered English and Hindi questions. A continuous
+WebSocket session handled two English questions in order. Independent local
+Whisper recognition confirmed Tokyo and Delhi for the buffered replies and
+Tokyo then Paris for the continuous session. The standalone file example also
+answered both languages using synthetic Gnani MCP inputs with automatic language
+detection. No microphone or telephony connection was involved.
+
+A separate mixed-provider run paired live Prisma and Evon with local eSpeak NG.
+Whisper confirmed the expected answer. Offline tests exercised local replacements
+for either voice model, five concurrent buffered conversations, two isolated
+realtime sessions and cancellation during an Agents call.
+
+| Component | Commit | Hosted checks |
+| --- | --- | --- |
+| Evon | 148ef47 | [CI](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48958845081) |
+| Prisma | 6a45849 | [CI](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48959138087) |
+| Timbre | f86efa7 | [CI](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48959413678) |

@@ -4,5 +4,12 @@ from .exceptions import GnaniSpeechError
 from .llm import GnaniEvonModel
 from .stt import GnaniSTTModel
 from .tts import GnaniTTSModel
+from .voice_provider import GnaniVoiceModelProvider
 
-__all__ = ["GnaniEvonModel", "GnaniSTTModel", "GnaniSpeechError", "GnaniTTSModel"]
+__all__ = [
+    "GnaniEvonModel",
+    "GnaniSTTModel",
+    "GnaniSpeechError",
+    "GnaniTTSModel",
+    "GnaniVoiceModelProvider",
+]
