@@ -1,0 +1,1 @@
+"""Planned integration-specific exceptions."""
