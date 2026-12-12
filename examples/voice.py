@@ -14,7 +14,7 @@ from agents.voice import (
     VoiceStreamEventAudio,
 )
 
-from gnani_openai_agents import GnaniEvonModel, GnaniVoiceModelProvider
+from gnani_agents import GnaniEvonModel, GnaniVoiceModelProvider
 
 
 async def main(path: str) -> None:

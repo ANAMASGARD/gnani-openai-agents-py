@@ -4,7 +4,7 @@ import pytest
 from agents import Agent, ModelSettings, Runner, SQLiteSession, function_tool
 from pydantic import BaseModel
 
-from gnani_openai_agents import GnaniEvonModel
+from gnani_agents import GnaniEvonModel
 
 pytestmark = pytest.mark.integration
 settings = ModelSettings(extra_args={"reasoning_effort": "none"}, max_tokens=256)

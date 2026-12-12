@@ -14,7 +14,7 @@ uv run --locked mypy src
 uv run --locked pytest tests/unit -v
 uv build
 uv run --locked twine check dist/*
-uv run --isolated --no-project --python 3.12 --with dist/*.whl python -c "import gnani_openai_agents"
+uv run --isolated --no-project --python 3.12 --with dist/*.whl python -c "import gnani_agents"
 ```
 
 Keep unit tests offline. Put future live tests in `tests/integration/` and mark them

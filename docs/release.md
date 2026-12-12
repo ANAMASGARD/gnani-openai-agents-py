@@ -3,7 +3,7 @@
 1. Confirm the package name, version and changelog. Configure a
    [PyPI trusted publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
    for `ANAMASGARD/gnani-openai-agents-py`, workflow `publish.yml`, environment
-   `pypi` and project `gnani-openai-agents`. Require a deployment review and allow
+   `pypi` and project `gnani-agents`. Require a deployment review and allow
    only the `main` branch in that environment.
 2. Wait for a successful push CI run on the exact release commit. Download
    `dist-<full commit SHA>` from that run. Keep the two files unchanged.

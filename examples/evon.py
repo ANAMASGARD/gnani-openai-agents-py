@@ -4,7 +4,7 @@ import asyncio
 
 from agents import Agent, RunConfig, Runner
 
-from gnani_openai_agents import GnaniEvonModel
+from gnani_agents import GnaniEvonModel
 
 
 async def main() -> None:

@@ -99,4 +99,4 @@ jobs:
           uv venv --python 3.12 sdist
           uv pip install --python sdist/bin/python "$GITHUB_WORKSPACE"/dist/*.tar.gz
           uv pip check --python sdist/bin/python
-          sdist/bin/python -I -c "import gnani_openai_agents"
+          sdist/bin/python -I -c "import gnani_agents"

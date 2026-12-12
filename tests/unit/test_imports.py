@@ -1,8 +1,11 @@
 from importlib import import_module
+from importlib.metadata import metadata
 
 
 def test_package_import() -> None:
-    import_module("gnani_openai_agents")
+    package = import_module("gnani_agents")
+    assert package.GnaniEvonModel.__module__ == "gnani_agents.llm"
+    assert metadata("gnani-agents")["Name"] == "gnani-agents"
 
 
 def test_agents_sdk_imports() -> None:

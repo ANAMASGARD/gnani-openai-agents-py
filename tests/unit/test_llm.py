@@ -7,7 +7,7 @@ from agents import Agent, ModelRetrySettings, ModelSettings, Runner
 from agents.exceptions import ModelBehaviorError
 from gnani.llm import AsyncGnaniLLMClient
 
-from gnani_openai_agents import GnaniEvonModel
+from gnani_agents import GnaniEvonModel
 
 
 def client_for(handler):

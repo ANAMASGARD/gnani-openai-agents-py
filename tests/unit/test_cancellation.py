@@ -5,7 +5,7 @@ import pytest
 from agents import Agent, Runner
 from gnani.llm import AsyncGnaniLLMClient
 
-from gnani_openai_agents import GnaniEvonModel
+from gnani_agents import GnaniEvonModel
 
 
 async def test_cancel_pending_runner():

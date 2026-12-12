@@ -16,7 +16,7 @@ from agents.voice import (
 from gnani.stt import GnaniSTTClient
 from gnani.tts import GnaniTTSClient
 
-from gnani_openai_agents import GnaniVoiceModelProvider
+from gnani_agents import GnaniVoiceModelProvider
 
 
 def test_provider():

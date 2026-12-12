@@ -6,8 +6,8 @@ import pytest
 from agents.voice import AudioInput, StreamedAudioInput, STTModelSettings
 from gnani.stt import APIError, GnaniSTTClient
 
-from gnani_openai_agents import GnaniSpeechError, GnaniSTTModel
-from gnani_openai_agents.audio import frames, wav_bytes
+from gnani_agents import GnaniSpeechError, GnaniSTTModel
+from gnani_agents.audio import frames, wav_bytes
 
 
 @pytest.mark.parametrize(

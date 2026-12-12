@@ -4,7 +4,7 @@ import asyncio
 
 from agents import Agent, ModelSettings, RunConfig, Runner, function_tool
 
-from gnani_openai_agents import GnaniEvonModel
+from gnani_agents import GnaniEvonModel
 
 
 @function_tool

@@ -5,7 +5,7 @@ import wave
 
 from agents.voice import TTSModelSettings
 
-from gnani_openai_agents import GnaniTTSModel
+from gnani_agents import GnaniTTSModel
 
 
 async def main() -> None:

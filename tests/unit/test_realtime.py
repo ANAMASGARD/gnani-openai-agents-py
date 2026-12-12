@@ -5,8 +5,8 @@ import pytest
 from agents.voice import StreamedAudioInput, STTModelSettings
 from gnani.stt import GnaniSTTStreamClient, StreamProcessingEvent, StreamTranscriptEvent
 
-from gnani_openai_agents import GnaniSpeechError, GnaniSTTModel
-from gnani_openai_agents.realtime import PrismaSession
+from gnani_agents import GnaniSpeechError, GnaniSTTModel
+from gnani_agents.realtime import PrismaSession
 
 
 class Socket:

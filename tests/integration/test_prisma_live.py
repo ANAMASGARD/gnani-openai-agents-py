@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from agents.voice import AudioInput, StreamedAudioInput, STTModelSettings
 
-from gnani_openai_agents import GnaniSTTModel
+from gnani_agents import GnaniSTTModel
 
 pytestmark = pytest.mark.integration
 

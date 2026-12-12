@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from agents.voice import TTSModelSettings
 
-from gnani_openai_agents import GnaniTTSModel
+from gnani_agents import GnaniTTSModel
 
 pytestmark = pytest.mark.integration
 

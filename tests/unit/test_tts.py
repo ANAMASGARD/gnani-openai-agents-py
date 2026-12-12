@@ -6,8 +6,8 @@ import pytest
 from agents.voice import TTSModelSettings
 from gnani.tts import GnaniTTSClient, GnaniTTSRealtimeClient, TTSAudioChunkEvent, TTSCompletedEvent
 
-from gnani_openai_agents import GnaniSpeechError, GnaniTTSModel
-from gnani_openai_agents.tts import split_text
+from gnani_agents import GnaniSpeechError, GnaniTTSModel
+from gnani_agents.tts import split_text
 
 
 async def collect(model, text="Hello", **kwargs):

@@ -540,7 +540,7 @@ wheels = [
 ]
 
 [[package]]
-name = "gnani-openai-agents"
+name = "gnani-agents"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

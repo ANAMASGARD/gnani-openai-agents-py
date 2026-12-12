@@ -1,4 +1,4 @@
-# Gnani OpenAI Agents for Python
+# Gnani Agents for Python
 
 Use Evon for text, Prisma for speech recognition and Timbre for synthesis
 with the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/).
@@ -9,16 +9,22 @@ This independent MIT-licensed package is unaffiliated with OpenAI and Gnani.
 
 ## Installation
 
-The PyPI installation command for the 0.1.0 release is
-`python -m pip install gnani-openai-agents==0.1.0`. If the release is pending,
-install from GitHub below.
+Use Python 3.12 or newer.
+
+```sh
+python -m pip install gnani-agents
+```
+
+If you used the previous distribution, switch your requirement to
+`gnani-agents` and update imports to `from gnani_agents import ...`.
+The model classes and their arguments are unchanged.
 
 ## Install from GitHub
 
-Use Python 3.12 or newer. Install Git and run the following in a virtual environment.
+Install Git and run the following in a virtual environment.
 
 ```sh
-python -m pip install "gnani-openai-agents @ git+https://github.com/ANAMASGARD/gnani-openai-agents-py.git"
+python -m pip install "gnani-agents @ git+https://github.com/ANAMASGARD/gnani-openai-agents-py.git"
 ```
 
 Set `GNANI_API_KEY` in your environment using a key with access to the
@@ -32,7 +38,7 @@ import asyncio
 
 from agents import Agent, RunConfig, Runner
 
-from gnani_openai_agents import GnaniEvonModel
+from gnani_agents import GnaniEvonModel
 
 
 async def main():
@@ -59,7 +65,7 @@ When using sessions or handoffs, explicitly select a model for every agent.
 from agents import Agent, ModelSettings, set_tracing_disabled
 from agents.voice import SingleAgentVoiceWorkflow, VoicePipeline, VoicePipelineConfig
 
-from gnani_openai_agents import GnaniEvonModel, GnaniVoiceModelProvider
+from gnani_agents import GnaniEvonModel, GnaniVoiceModelProvider
 
 
 async def answer(audio_input):

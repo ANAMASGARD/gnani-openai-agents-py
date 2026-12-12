@@ -17,7 +17,7 @@ from agents.voice import (
     VoiceStreamEventAudio,
 )
 
-from gnani_openai_agents import GnaniEvonModel, GnaniTTSModel, GnaniVoiceModelProvider
+from gnani_agents import GnaniEvonModel, GnaniTTSModel, GnaniVoiceModelProvider
 
 pytestmark = pytest.mark.integration
 

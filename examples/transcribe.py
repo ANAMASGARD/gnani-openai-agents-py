@@ -7,7 +7,7 @@ import wave
 import numpy as np
 from agents.voice import AudioInput, STTModelSettings
 
-from gnani_openai_agents import GnaniSTTModel
+from gnani_agents import GnaniSTTModel
 
 
 async def main(path: str) -> None:
