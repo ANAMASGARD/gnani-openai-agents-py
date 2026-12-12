@@ -42,8 +42,10 @@ jobs:
       - name: Unit tests
         run: uv run --locked pytest tests/unit -v
 
-      - name: Build package
-        run: uv build
+      - name: Build both distributions
+        run: |
+          uv build
+          uv run --locked python scripts/build_compat.py
 
       - name: Validate package
         run: uv run --locked twine check --strict dist/*
@@ -91,6 +93,7 @@ jobs:
           fi
           uv pip install "$GITHUB_WORKSPACE"/dist/*.whl pytest pytest-asyncio pytest-socket pytest-timeout
           uv pip check
+          python -I "$GITHUB_WORKSPACE/scripts/check_compat.py"
           python -I -m pytest -q "$GITHUB_WORKSPACE/tests/unit"
       - name: Check independent source install
         if: matrix.resolution == 'minimum'
@@ -99,4 +102,4 @@ jobs:
           uv venv --python 3.12 sdist
           uv pip install --python sdist/bin/python "$GITHUB_WORKSPACE"/dist/*.tar.gz
           uv pip check --python sdist/bin/python
-          sdist/bin/python -I -c "import gnani_agents"
+          sdist/bin/python -I "$GITHUB_WORKSPACE/scripts/check_compat.py"

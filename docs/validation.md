@@ -66,3 +66,17 @@ CI checks both the declared floors and fresh resolution without the development 
 Live calls run locally with explicit opt-in. The [release procedure](release.md)
 binds the final commit and both file hashes to the workflow run. Check the run
 and release record for those values. No pending release is evidence of publication.
+
+## First short-name publication
+
+[CI on cb044bd](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48992252021)
+built `gnani-agents` 0.1.0. [PyPI publication](https://github.com/ANAMASGARD/gnani-openai-agents-py/actions/runs/48992726199)
+used those artifacts. The public wheel and source archive matched the two CI
+hashes. The wheel and source installs each passed 52 offline tests. One
+prepublication Prisma v2.5 WebSocket result missed the expected words. That
+test passed on its unchanged recheck. A clean public wheel installation then
+passed all 52 offline and 16 live tests in a single run of each suite.
+
+The original `gnani-openai-agents` 0.1.0 remains installable. Its Python
+modules match the new modules byte for byte, under a different import path.
+The compatibility build for subsequent versions is checked separately in CI.

@@ -13,8 +13,10 @@ uv run --locked ruff check .
 uv run --locked mypy src
 uv run --locked pytest tests/unit -v
 uv build
+uv run --locked python scripts/build_compat.py
 uv run --locked twine check dist/*
-uv run --isolated --no-project --python 3.12 --with dist/*.whl python -c "import gnani_agents"
+uv run --isolated --no-project --python 3.12 --with dist/gnani_agents-*.whl \
+  --with dist/gnani_openai_agents-*.whl python -I scripts/check_compat.py
 ```
 
 Keep unit tests offline. Put future live tests in `tests/integration/` and mark them

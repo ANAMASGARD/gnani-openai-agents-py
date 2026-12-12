@@ -15,9 +15,11 @@ Use Python 3.12 or newer.
 python -m pip install gnani-agents
 ```
 
-If you used the previous distribution, switch your requirement to
-`gnani-agents` and update imports to `from gnani_agents import ...`.
-The model classes and their arguments are unchanged.
+Use `from gnani_agents import GnaniEvonModel` for new projects.
+Existing projects can keep installing `gnani-openai-agents` and importing
+`gnani_openai_agents`. Both names use this repository and the same Gnani APIs.
+Choose one name in your application. Future releases of the longer name will
+install and re-export the matching `gnani-agents` version.
 
 ## Install from GitHub
 
